@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zhiqiang & Tingyu 的恋爱基金</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💕 恋爱基金 💕</h1>
+            <p class="subtitle">Zhiqiang & Tingyu 的巴黎回忆</p>
+        </header>
+
+        <div class="balance-card">
+            <div class="balance-label">当前余额</div>
+            <div class="balance-amount" id="balance">¥0.00</div>
+        </div>
+
+        <div class="actions">
+            <div class="action-card">
+                <h2>💰 存入基金</h2>
+                <input type="number" id="depositAmount" placeholder="输入金额" step="0.01" min="0.01">
+                <input type="text" id="depositNote" placeholder="备注（可选）">
+                <button onclick="deposit()" class="btn btn-deposit">存入</button>
+            </div>
+
+            <div class="action-card">
+                <h2>🎁 Tingyu 取出</h2>
+                <input type="number" id="withdrawAmount" placeholder="输入金额" step="0.01" min="0.01">
+                <input type="text" id="withdrawNote" placeholder="用途（可选）">
+                <button onclick="withdraw()" class="btn btn-withdraw">取出</button>
+            </div>
+        </div>
+
+        <div class="history">
+            <h2>📝 交易记录</h2>
+            <div id="transactionList"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
