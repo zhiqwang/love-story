@@ -7,6 +7,21 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div id="setupModal" class="modal">
+        <div class="modal-content">
+            <h2>🔐 GitHub配置</h2>
+            <p>首次使用需要配置GitHub信息以同步数据</p>
+            <input type="text" id="githubUser" placeholder="GitHub用户名">
+            <input type="text" id="githubRepo" placeholder="仓库名（如：love-story）">
+            <input type="password" id="githubToken" placeholder="Personal Access Token">
+            <button onclick="saveGithubConfig()" class="btn btn-save">保存配置</button>
+            <p class="help-text">
+                <a href="https://github.com/settings/tokens/new" target="_blank">创建Token</a>
+                （需要repo权限）
+            </p>
+        </div>
+    </div>
+
     <div class="container">
         <header>
             <h1>💕 Zhiqiang & Tingyu 💕</h1>

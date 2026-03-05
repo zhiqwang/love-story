@@ -1,21 +1,88 @@
 let balance = 0;
 let transactions = [];
 let stories = [];
+let githubConfig = null;
+let fileSha = null;
 
-function init() {
-    const saved = localStorage.getItem('loveFund');
-    if (saved) {
-        const data = JSON.parse(saved);
-        balance = data.balance || 0;
-        transactions = data.transactions || [];
-        stories = data.stories || [];
+async function init() {
+    githubConfig = JSON.parse(sessionStorage.getItem('githubConfig') || 'null');
+
+    if (!githubConfig) {
+        document.getElementById('setupModal').classList.add('active');
+        return;
     }
+
+    await loadFromGithub();
     updateDisplay();
     updateStoryDisplay();
 }
 
+function saveGithubConfig() {
+    const user = document.getElementById('githubUser').value.trim();
+    const repo = document.getElementById('githubRepo').value.trim();
+    const token = document.getElementById('githubToken').value.trim();
+
+    if (!user || !repo || !token) {
+        alert('请填写完整信息');
+        return;
+    }
+
+    githubConfig = { user, repo, token };
+    sessionStorage.setItem('githubConfig', JSON.stringify(githubConfig));
+    document.getElementById('setupModal').classList.remove('active');
+    init();
+}
+
+async function loadFromGithub() {
+    const { user, repo, token } = githubConfig;
+    const url = `https://api.github.com/repos/${user}/${repo}/contents/data.json`;
+
+    try {
+        const response = await fetch(url, {
+            headers: { 'Authorization': `token ${token}` }
+        });
+
+        if (response.ok) {
+            const file = await response.json();
+            fileSha = file.sha;
+            const content = JSON.parse(atob(file.content));
+            balance = content.balance || 0;
+            transactions = content.transactions || [];
+            stories = content.stories || [];
+        }
+    } catch (error) {
+        console.error('加载数据失败:', error);
+        alert('加载数据失败，请检查配置');
+    }
+}
+
+async function saveToGithub() {
+    const { user, repo, token } = githubConfig;
+    const url = `https://api.github.com/repos/${user}/${repo}/contents/data.json`;
+    const content = btoa(JSON.stringify({ balance, transactions, stories }, null, 2));
+
+    try {
+        await fetch(url, {
+            method: 'PUT',
+            headers: {
+                'Authorization': `token ${token}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                message: 'Update love fund data',
+                content,
+                sha: fileSha
+            })
+        });
+        await loadFromGithub();
+    } catch (error) {
+        console.error('保存数据失败:', error);
+        alert('保存数据失败');
+    }
+}
+
 function save() {
-    localStorage.setItem('loveFund', JSON.stringify({ balance, transactions, stories }));
+    saveToGithub();
 }
 
 function switchTab(tab) {
