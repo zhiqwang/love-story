@@ -1,5 +1,6 @@
 let balance = 0;
 let transactions = [];
+let stories = [];
 
 function init() {
     const saved = localStorage.getItem('loveFund');
@@ -7,12 +8,22 @@ function init() {
         const data = JSON.parse(saved);
         balance = data.balance || 0;
         transactions = data.transactions || [];
+        stories = data.stories || [];
     }
     updateDisplay();
+    updateStoryDisplay();
 }
 
 function save() {
-    localStorage.setItem('loveFund', JSON.stringify({ balance, transactions }));
+    localStorage.setItem('loveFund', JSON.stringify({ balance, transactions, stories }));
+}
+
+function switchTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+
+    event.target.classList.add('active');
+    document.getElementById(tab + 'Section').classList.add('active');
 }
 
 function deposit() {
@@ -85,6 +96,52 @@ function updateDisplay() {
             <div class="transaction-amount ${t.type === 'deposit' ? 'deposit-amount' : 'withdraw-amount'}">
                 ${t.type === 'deposit' ? '+' : '-'}¥${t.amount.toFixed(2)}
             </div>
+        </div>
+    `).join('');
+}
+
+function showAddStory() {
+    document.getElementById('addStoryForm').style.display = 'block';
+}
+
+function cancelStory() {
+    document.getElementById('addStoryForm').style.display = 'none';
+    document.getElementById('storyTitle').value = '';
+    document.getElementById('storyContent').value = '';
+}
+
+function saveStory() {
+    const title = document.getElementById('storyTitle').value.trim();
+    const content = document.getElementById('storyContent').value.trim();
+
+    if (!title || !content) {
+        alert('请填写标题和内容');
+        return;
+    }
+
+    stories.unshift({
+        title,
+        content,
+        date: new Date().toLocaleString('zh-CN')
+    });
+
+    save();
+    updateStoryDisplay();
+    cancelStory();
+}
+
+function updateStoryDisplay() {
+    const list = document.getElementById('storyList');
+    if (stories.length === 0) {
+        list.innerHTML = '<div class="story-card"><p style="text-align:center;color:#999;">还没有记录故事，点击上方按钮开始写下你们的回忆吧 💕</p></div>';
+        return;
+    }
+
+    list.innerHTML = stories.map(s => `
+        <div class="story-card">
+            <h3>${s.title}</h3>
+            <div class="story-date">${s.date}</div>
+            <div class="story-content">${s.content}</div>
         </div>
     `).join('');
 }

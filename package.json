@@ -1,0 +1,11 @@
+{
+  "name": "love-story",
+  "version": "1.0.0",
+  "description": "Zhiqiang & Tingyu 的恋爱基金和故事记录",
+  "scripts": {
+    "start": "npx http-server -p 3000 -o"
+  },
+  "keywords": ["love", "fund", "blog"],
+  "author": "Zhiqiang Wang <zhiqwang@foxmail.com>",
+  "license": "MIT"
+}

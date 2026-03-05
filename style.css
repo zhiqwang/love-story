@@ -12,7 +12,7 @@ body {
 }
 
 .container {
-    max-width: 800px;
+    max-width: 900px;
     margin: 0 auto;
 }
 
@@ -30,6 +30,41 @@ header h1 {
 .subtitle {
     font-size: 1.1em;
     opacity: 0.9;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    background: rgba(255,255,255,0.2);
+    padding: 10px;
+    border-radius: 15px;
+}
+
+.tab {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 1.1em;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+.tab.active {
+    background: white;
+    color: #667eea;
+    font-weight: bold;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
 }
 
 .balance-card {
@@ -73,26 +108,26 @@ header h1 {
     color: #333;
 }
 
-input {
+input, textarea {
     width: 100%;
     padding: 12px;
     margin-bottom: 10px;
     border: 2px solid #e0e0e0;
     border-radius: 8px;
     font-size: 1em;
+    font-family: inherit;
 }
 
-input:focus {
+input:focus, textarea:focus {
     outline: none;
     border-color: #667eea;
 }
 
 .btn {
-    width: 100%;
-    padding: 12px;
+    padding: 12px 24px;
     border: none;
     border-radius: 8px;
-    font-size: 1.1em;
+    font-size: 1em;
     font-weight: bold;
     cursor: pointer;
     transition: transform 0.2s;
@@ -102,6 +137,10 @@ input:focus {
     transform: translateY(-2px);
 }
 
+.action-card .btn {
+    width: 100%;
+}
+
 .btn-deposit {
     background: #4caf50;
     color: white;
@@ -109,6 +148,21 @@ input:focus {
 
 .btn-withdraw {
     background: #ff6b6b;
+    color: white;
+}
+
+.btn-add-story {
+    background: #667eea;
+    color: white;
+}
+
+.btn-save {
+    background: #4caf50;
+    color: white;
+}
+
+.btn-cancel {
+    background: #999;
     color: white;
 }
 
@@ -168,6 +222,54 @@ input:focus {
     color: #999;
 }
 
+.story-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.add-story-form {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.story-list {
+    display: grid;
+    gap: 20px;
+}
+
+.story-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.story-card h3 {
+    color: #667eea;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+
+.story-date {
+    color: #999;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+}
+
+.story-content {
+    color: #333;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
 @media (max-width: 768px) {
     .actions {
         grid-template-columns: 1fr;
@@ -181,3 +283,4 @@ input:focus {
         font-size: 2.5em;
     }
 }
+
